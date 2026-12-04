@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rallye Lecture</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#315fd0">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rallye Lecture">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f6fb; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #offline { display: none; font: 18px system-ui; color: #26364b; text-align: center; padding: 40px 20px; }
+</style>
+</head>
+<body>
+<!--
+  ▼▼▼ SEULE LIGNE À MODIFIER ▼▼▼
+  Remplace COLLER_ICI_LE_LIEN_EXEC par le lien de l'application Web
+  (Déployer → Gérer les déploiements). Il doit finir par /exec, sans "authuser".
+-->
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzeX8sORbSBZX4wBN79T4K-9AdAoG65FDcQnyy-E_3I9KMWalm_9hGnNTV7dSRTCs7aUQ/exec" allow="clipboard-write" title="Rallye Lecture"></iframe>
+
+<div id="offline">📚 Rallye Lecture<br><br>Pas de connexion Internet.<br>Vérifie le Wi-Fi puis touche l'écran pour réessayer.</div>
+
+<script>
+  // Sans Internet : message clair au lieu d'une page vide
+  function check() {
+    const off = !navigator.onLine;
+    document.getElementById('app').style.display = off ? 'none' : 'block';
+    document.getElementById('offline').style.display = off ? 'block' : 'none';
+  }
+  window.addEventListener('online', () => location.reload());
+  window.addEventListener('offline', check);
+  document.getElementById('offline').onclick = () => location.reload();
+  check();
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
