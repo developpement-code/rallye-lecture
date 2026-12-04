@@ -1,5 +1,8 @@
-// Nécessaire pour que Chrome propose « Installer l'application ».
-// Il ne garde rien en mémoire : l'application reste toujours à jour.
+// Version simplifiée : ce fichier n'intercepte plus aucun chargement.
+// Il fait seulement le ménage dans l'ancienne version.
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', e => e.respondWith(fetch(e.request)));
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys()
+    .then(keys => Promise.all(keys.map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+));
